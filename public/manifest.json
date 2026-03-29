@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Bilibili History Semantic Clustering",
+  "version": "0.1.0",
+  "description": "在 B 站历史记录页对当前条目进行语义聚类与 LLM 分类命名",
+  "host_permissions": ["https://www.bilibili.com/*", "<all_urls>"],
+  "permissions": ["storage", "activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "打开 B 站历史记录页（到达后使用右侧「开始整理」）"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bilibili.com/*",
+        "https://bilibili.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

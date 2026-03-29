@@ -1,0 +1,260 @@
+/* 面板样式限定在挂载根节点内；避免 all:initial 把 display 置为 inline 导致布局/点击异常 */
+#bhc-root {
+  display: block;
+  position: relative;
+  z-index: 2147483647;
+  isolation: isolate;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  color: #0f172a;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+#bhc-root *,
+#bhc-root *::before,
+#bhc-root *::after {
+  box-sizing: border-box;
+}
+
+#bhc-panel {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  width: 320px;
+  max-height: calc(100vh - 96px);
+  z-index: 2147483646;
+  pointer-events: auto;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#bhc-header {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+}
+
+.bhc-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#bhc-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0 0 4px;
+  color: #0f172a;
+}
+
+#bhc-sub {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+#bhc-body {
+  padding: 12px 14px;
+  overflow: auto;
+  flex: 1;
+  overscroll-behavior: auto;
+  scrollbar-gutter: stable;
+}
+
+.bhc-btn {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #2563eb;
+  color: #fff;
+}
+
+.bhc-icon-btn {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: #fff;
+  color: #334155;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.bhc-fab {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  z-index: 2147483646;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.15);
+  cursor: pointer;
+  font-weight: 600;
+  pointer-events: auto;
+}
+
+.bhc-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bhc-btn-secondary {
+  margin-top: 8px;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.bhc-status {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.bhc-error {
+  color: #b91c1c;
+}
+
+.bhc-details {
+  margin-top: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bhc-details summary {
+  cursor: pointer;
+  padding: 8px 10px;
+  background: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  list-style: none;
+}
+
+.bhc-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.bhc-field {
+  margin-bottom: 8px;
+}
+
+.bhc-field label {
+  display: block;
+  font-size: 11px;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.bhc-field input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.bhc-cluster {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.bhc-cluster-head {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: #f8fafc;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bhc-cluster-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 13px;
+  flex: 1;
+}
+
+.bhc-cluster-emoji {
+  flex: 0 0 auto;
+}
+
+.bhc-cluster-preview {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.bhc-cluster-meta {
+  font-size: 12px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.bhc-cluster-body {
+  padding: 8px 12px 10px;
+  border-top: 1px solid #e2e8f0;
+  background: #fff;
+}
+
+.bhc-desc {
+  font-size: 12px;
+  color: #475569;
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+
+.bhc-item {
+  font-size: 12px;
+  color: #0f172a;
+  padding: 6px 0;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.bhc-item:first-of-type {
+  border-top: none;
+}
+
+.bhc-item a {
+  color: #2563eb;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.bhc-item a:hover {
+  text-decoration: underline;
+}
+
+.bhc-chev {
+  font-size: 12px;
+  color: #94a3b8;
+}
